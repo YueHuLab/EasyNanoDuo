@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+figures/*.png
+figures/*.pdf
+.DS_Store
+.pytest_cache/
