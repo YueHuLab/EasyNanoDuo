@@ -79,14 +79,13 @@ and that non-finite losses are rejected.
 
 ## Case: KRAS G12D versus wild-type pMHC
 
-`cases/kras_g12d_wt/` holds one archived EasyNanoDuo run. The objective was to
-retain binding to a G12D peptide–MHC complex while reducing binding to the
-wild-type complex. The folder contains the sanitized run configuration, the final
-report and summary, the gradient audit log, the primary candidate table, the
-per-sample scores for the confirmed candidates and the web-server check, and the
-FASTA files of the starting parents, primary hits and confirmed candidates.
-“Parent” means the immediate starting sequence of the branch that produced a
-candidate; these starting sequences may themselves carry earlier substitutions.
+`cases/kras_g12d_wt/` contains the reproducible score tables and sequences for
+the two reported binders. The objective was to retain binding to a G12D
+peptide–MHC complex while reducing binding to the wild-type complex. The primary
+table contains numeric scores for all 24 evaluated candidates; sequences are
+provided only for KR-1, KR-2 and their two immediate parents. “Parent” means the
+immediate starting sequence of the branch that produced a candidate; these
+starting sequences may themselves carry earlier substitutions.
 
 ```bash
 python3 analysis/validate_case.py      # recomputes local and web-server claims
@@ -94,10 +93,9 @@ python3 figures/make_kras_figure.py    # writes figures/kras_case.png and .pdf
 ```
 
 Results in the case: 24 primary candidates, 2 accepted by the retention-plus-gap
-rule, both confirmed on two additional seeds. The two binders are called KR-1 and
-KR-2 in the manuscript; the archived files keep their original identifiers
-(`en_c0e884af8f` for KR-1 and `en_7af201f642` for KR-2). The archive contains predicted
-structures only; no binding, affinity or specificity was measured.
+rule, both confirmed on two additional seeds and checked on the AF3 web server.
+The archive contains predicted scores only; no binding, affinity or specificity
+was measured experimentally.
 
 ## Scope
 
@@ -109,18 +107,13 @@ samples.
 
 | File | Content |
 |---|---|
-| `config_sanitized.json` | Run configuration with local paths removed |
-| `FINAL_REPORT.md` | Final report with per-candidate and cross-seed scores |
-| `FINAL_SUMMARY.json` | Machine-readable summary of the run |
-| `GRADIENT_AUDITS.json` | Per-step gradient norms and cosines |
-| `kras_primary.csv` | Primary candidate table (24 candidates) |
+| `run_settings.json` | Public gradient, seed, sampling and acceptance settings |
+| `kras_primary.csv` | Numeric primary scores for all 24 candidates (no sequences) |
 | `kras_confirmed_samples.csv` | Five local samples × 2 targets × 3 seeds × 2 binders |
 | `kras_webserver_samples.csv` | Five web-server samples × 2 targets × 2 binders × 2 parents |
 | `kras_webserver.csv` | Five-sample means and parent–binder changes |
-| `en_ad8893349d.fasta` | Immediate parent of KR-1 |
-| `en_b8461e2726.fasta` | Immediate parent of KR-2 |
-| `PRIMARY_HITS.fasta` | Sequences of the candidates that passed the primary rule |
-| `CONFIRMED_CANDIDATES.fasta` | Sequences confirmed on two additional seeds |
+| `KR-1.fasta`, `KR-2.fasta` | Reported binder sequences |
+| `KR-1-parent.fasta`, `KR-2-parent.fasta` | Their immediate parent sequences |
 
 ## AlphaFold 3 web server inputs and scoring
 
@@ -132,7 +125,7 @@ parent sequences. Each JSON describes one four-chain complex: HLA,
 
 The reported score is `chain_pair_iptm` between the binder chain and the peptide
 chain, not the global complex ipTM. Local per-seed values are **medians** of five
-samples; the independent web-server values are **means** of five samples.
+samples; the separate web-server runtime values are **means** of five samples.
 `kras_confirmed_samples.csv` and `kras_webserver_samples.csv` contain the
 per-sample values, and `kras_webserver.csv` contains the parent–binder summary.
 
@@ -141,7 +134,7 @@ per-sample values, and `kras_webserver.csv` contains the parent–binder summary
 If you use EasyNanoDuo, please cite the manuscript describing it:
 
 > Hu, Y., Huang, B., Wang, J. & Liu, Y. EasyNanoDuo: gradient consensus for
-> multi-objective protein design. *Preprint* (2026).
+> dual-objective protein design. *Preprint* (2026).
 
 ## License
 

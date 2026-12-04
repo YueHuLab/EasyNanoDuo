@@ -1,0 +1,36 @@
+{
+  "case": "KRAS G12D versus wild-type pMHC",
+  "candidates_primary": 24,
+  "steps": 8,
+  "learning_rate": 0.06,
+  "optimizer": "Adam",
+  "gradient_merge": "unit_norm_mean",
+  "gradient_weights": {
+    "G12D": 4.0,
+    "WT": 1.0
+  },
+  "primary_seeds": {
+    "G12D": 757896963,
+    "WT": 1253762955
+  },
+  "confirmation_seeds": [
+    610112,
+    610113
+  ],
+  "af3_recycles": 10,
+  "af3_samples": 5,
+  "af3_precision": "float32",
+  "design_msa_rows": 1024,
+  "primary_hit_criteria": {
+    "delta_G_min": -0.03,
+    "delta_WT_max": -0.03,
+    "delta_specificity_min": 0.04,
+    "G_sctv_plddt_drop_max": 5,
+    "G_nonclash_samples_min": 3
+  },
+  "primary_pose_threshold_A": 3.0,
+  "seeds_note": "Five diffusion samples per fixed seed; samples are not independent seed replicates.",
+  "parent_definition": "Immediate starting sequence of the branch that produced each reported binder; parents may carry earlier substitutions.",
+  "wild_type_context": "Sequence-only G/D replacement on unchanged backbone coordinates; not a relaxed mutant structure.",
+  "evidence_scope": "Structure-prediction scores only; no experimental binding, affinity or specificity measurement."
+}
